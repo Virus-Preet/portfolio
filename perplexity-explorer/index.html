@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perplexity Explorer — Astra Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Light Beige / Lime / Lemon Astra Backdrop Layers -->
+  <div class="astra-backdrop" aria-hidden="true">
+    <div class="astra-nebula astra-nebula--lemon"></div>
+    <div class="astra-nebula astra-nebula--lime"></div>
+    <canvas id="astra-canvas"></canvas>
+    <div class="astra-grid"></div>
+    <div class="astra-grain"></div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Section navigation">
+      <a href="#top" class="brand" data-scroll>
+        <span class="astra-orbit-dot" aria-hidden="true"></span>
+        <span>Perplexity Explorer</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#section-model" data-scroll>01 Prompt</a></li>
+        <li><a href="#section-results" data-scroll>02 Breakdown</a></li>
+        <li><a href="#section-sandbox" data-scroll>03 Sandbox</a></li>
+      </ul>
+      <span class="model-chip">
+        <span class="chip-pulse" aria-hidden="true"></span>
+        DistilGPT-2 · q8
+      </span>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero Header -->
+    <section class="hero reveal">
+      <div class="hero-eyebrow">
+        <span class="pill-badge pill-badge--astra">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" />
+          </svg>
+          In-Browser Transformer Lab
+        </span>
+        <span class="pill-badge">Xenova/distilgpt2</span>
+      </div>
+
+      <h1 class="hero-title">
+        Perplexity <em>Explorer</em>
+      </h1>
+      <p class="sub">
+        See how a real language model (DistilGPT-2) assigns a probability to every token, and how those probabilities condense into a single number: <strong>perplexity</strong>.
+      </p>
+    </section>
+
+    <!-- 1. Real model: perplexity of a sentence -->
+    <section id="section-model" class="card glass-card reveal">
+      <div class="card-head">
+        <div class="card-step">01</div>
+        <div>
+          <h2>Type a sentence</h2>
+          <p class="card-kicker">Token-by-token causal likelihood scoring</p>
+        </div>
+      </div>
+
+      <div class="what">
+        <span class="what-icon" aria-hidden="true">✦</span>
+        <span>
+          <strong>What is happening here?</strong> The model reads your sentence one token at a time. For each token it tells us: <em>“How likely did I think this token was, given the tokens before it?”</em>
+        </span>
+      </div>
+
+      <div class="prompt-composer">
+        <div class="input-shell">
+          <input
+            type="text"
+            id="sentence"
+            value="I love Python"
+            placeholder="Enter any sentence to measure its perplexity…"
+            aria-label="Sentence to evaluate"
+            autocomplete="off"
+          />
+          <button class="main" id="runBtn" type="button">
+            <span class="btn-label">Calculate perplexity</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="samples-row" aria-label="Sample sentences">
+          <span class="row-label">Presets:</span>
+          <button type="button" class="sample">I love Python</button>
+          <button type="button" class="sample">Python love I</button>
+          <button type="button" class="sample">The capital of France is Paris</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status" id="status">The model downloads the first time you click (one time only).</div>
+        <div class="progress-track" id="progressTrack" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anchor for Sections 2 & 3 -->
+    <div id="section-results" class="results-stack">
+      <!-- 2. Probability of each token -> perplexity -->
+      <section class="card glass-card reveal-dynamic" id="realCard" style="display:none">
+        <div class="card-head">
+          <div class="card-step">02</div>
+          <div>
+            <h2>Probability of each token → perplexity</h2>
+            <p class="card-kicker">Geometric mean of inverse token probabilities</p>
+          </div>
+        </div>
+
+        <div class="what">
+          <span class="what-icon" aria-hidden="true">∑</span>
+          <span>
+            Perplexity = <code>(1/P₁ × 1/P₂ × … × 1/Pₙ)<sup>1/N</sup></code>. A low probability means a big <code>1/P</code>, which pushes perplexity up. Lower perplexity = the model found the sentence less surprising.
+          </span>
+        </div>
+
+        <div id="realOut"></div>
+      </section>
+
+      <!-- 3. Next token predictions -->
+      <section class="card glass-card reveal-dynamic" id="nextCard" style="display:none">
+        <div class="card-head card-head--split">
+          <div class="card-head-left">
+            <div class="card-step">03</div>
+            <div>
+              <h2>What does the model predict next?</h2>
+              <p class="card-kicker">Top 8 candidate continuations after your prompt</p>
+            </div>
+          </div>
+          <span class="hint-chip">Click a token to append &amp; re-run</span>
+        </div>
+
+        <div class="what">
+          <span class="what-icon" aria-hidden="true">◈</span>
+          <span>
+            The top 8 tokens the model thinks could come right after your sentence, with their probabilities.
+          </span>
+        </div>
+
+        <div id="nextOut"></div>
+      </section>
+    </div>
+
+    <!-- 4. Simulated experiment -->
+    <section id="section-sandbox" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">04</div>
+          <div>
+            <h2>Try it by hand</h2>
+            <p class="card-kicker">Interactive math intuition sandbox</p>
+          </div>
+        </div>
+        <span class="sim-tag">Simulated, not from the model</span>
+      </div>
+
+      <div class="what">
+        <span class="what-icon" aria-hidden="true">λ</span>
+        <span>
+          Type your own probabilities (or drag the sliders) and watch perplexity change in real time. Try <strong>“All 1/8”</strong>: if every token has probability <code>0.125</code>, perplexity is exactly <code>8</code>.
+        </span>
+      </div>
+
+      <div class="samples-row" aria-label="Simulation presets">
+        <span class="row-label">Scenarios:</span>
+        <button type="button" class="preset" data-p="I:0.5,love:0.8,Python:0.2">I love Python (0.5, 0.8, 0.2)</button>
+        <button type="button" class="preset" data-p="t1:0.125,t2:0.125,t3:0.125,t4:0.125,t5:0.125,t6:0.125,t7:0.125,t8:0.125">All 1/8</button>
+        <button type="button" class="preset" data-p="The:0.9,cat:0.9,sat:0.9,quietly:0.01">One surprising word</button>
+      </div>
+
+      <div id="simRows" class="sim-rows"></div>
+
+      <div class="sim-actions">
+        <button type="button" id="addRow" class="btn-secondary">+ Add token</button>
+      </div>
+
+      <div id="simOut"></div>
+    </section>
+
+    <footer class="site-footer reveal">
+      <span>DistilGPT-2 runs locally in your browser via WebAssembly / ONNX</span>
+      <a href="#top" class="back-top" data-scroll>Back to top ↑</a>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

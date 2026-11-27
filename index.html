@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Preet Madhavi — Quant Finance, Math &amp; Tech</title>
+  <meta
+    name="description"
+    content="Preet Madhavi — NST student exploring quantitative finance, mathematics, and technology. WorldQuant BRAIN Gold Level Research Consultant."
+  />
+  <meta name="theme-color" content="#030406" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="night">
+  <!-- Fixed Cosmic Background (Three.js 3D Earth, Moon, Stars & Astronaut) -->
+  <canvas id="cosmic-bg" aria-hidden="true"></canvas>
+  <div class="cosmic-vignette" aria-hidden="true"></div>
+
+  <!-- Custom Starlight Cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <span class="star-mark" aria-hidden="true"></span>
+        <span>Preet</span>
+      </a>
+
+      <div class="theme-switch" role="group" aria-label="Atmosphere mode">
+        <button type="button" class="theme-btn" data-theme-target="day">Day</button>
+        <button type="button" class="theme-btn" data-theme-target="evening">Evening</button>
+        <button type="button" class="theme-btn is-active" data-theme-target="night">Night</button>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Front Page Hero (ddark.dev split layout: interactive particle portrait left, editorial copy right) -->
+    <section id="hero" class="hero" aria-label="Preet Madhavi introduction">
+      <!-- Left Half: Interactive Particle Photo Stage -->
+      <div class="hero-media" id="particle-stage">
+        <div
+          class="particle-wrap"
+          id="particle-portrait-box"
+          data-image-src="assets/portrait.png?v=2"
+          data-particle-size="1.55"
+          data-particle-density="3.5"
+          data-dispersion="5.5"
+          data-return-speed="0.085"
+        >
+          <canvas
+            id="particle-canvas"
+            role="img"
+            aria-label="Interactive particle portrait of Preet Madhavi"
+          ></canvas>
+        </div>
+
+        <div class="hero-caption-bar">
+          <span class="mono-caption">[ Fig. 01 — Particle study · Move cursor to scatter ]</span>
+          <label class="upload-pill" title="Preview converting any photo into particles right now">
+            <input type="file" id="portrait-upload" accept="image/*" hidden />
+            <span>Convert photo ↗</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Right Half: Editorial Typography & Intro -->
+      <div class="hero-copy">
+        <div class="eyebrow-row">
+          <span class="mono-pill">NST · B.Tech CS &amp; AI</span>
+          <span class="mono-pill pill-gold">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"
+                fill="currentColor"
+              />
+            </svg>
+            WorldQuant BRAIN · Gold Level
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line">Preet</span>
+          <span class="title-line">Madhavi<span class="accent-dot">.</span></span>
+          <span class="title-sub">
+            <em>Quant Finance</em>, Math &amp; Tech
+          </span>
+        </h1>
+
+        <p class="hero-lead">
+          I’m an NST student exploring the intersection of quantitative finance, mathematics, and technology.
+          Reaching Gold Level in WorldQuant BRAIN has shaped my focus on systematic research, statistical edge, and thoughtful software.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="link-underline">
+            Contact <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#work" class="btn-outline">
+            Selected work <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="scroll-cue">
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span>Scroll to explore</span>
+          <span class="sep">·</span>
+          <span>Pune / Mumbai · IST</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Quick Credibility / Signal Strip -->
+      <div class="signal-strip reveal-item" aria-label="Highlights at a glance">
+        <div class="signal-item">
+          <span class="signal-kicker">Quant Research</span>
+          <strong class="signal-val">WorldQuant BRAIN · Gold Level</strong>
+        </div>
+        <div class="signal-item">
+          <span class="signal-kicker">Privacy &amp; AI</span>
+          <strong class="signal-val">Kavach · On-Device PII Shield</strong>
+        </div>
+        <div class="signal-item">
+          <span class="signal-kicker">Interactive ML</span>
+          <strong class="signal-val">DistilGPT-2 In-Browser Lab</strong>
+        </div>
+        <div class="signal-item">
+          <span class="signal-kicker">Focus</span>
+          <strong class="signal-val">Alpha Signals · Math · Systems</strong>
+        </div>
+      </div>
+
+      <!-- 01 · Selected Work -->
+      <section id="work" class="section">
+        <div class="section-head reveal-item">
+          <div>
+            <span class="section-index">01 · SELECTED WORK</span>
+            <h2 class="section-title">Things I’ve built</h2>
+          </div>
+          <p class="section-desc">
+            Hackathon systems, interactive ML labs, and quantitative experiments.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Kavach (Featured) -->
+          <article class="project-card featured reveal-item">
+            <div class="project-preview">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="chrome-bar">kavach · localhost privacy shield</div>
+              </div>
+              <div class="project-shot">
+                <img
+                  src="assets/kavach.png"
+                  alt="Kavach local privacy shield test chat and browser extension popup"
+                />
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="tag tag-accent">Hackathon Project</span>
+                <span class="tag">Browser Extension</span>
+                <span class="tag">Local AI</span>
+                <span class="tag">2026</span>
+              </div>
+
+              <h3 class="project-name">Kavach</h3>
+              <p class="project-summary">
+                A local-first privacy shield browser extension that intercepts pastes and document uploads (PDF, images, PPTX), masks sensitive PII — Aadhaar, PAN, phone numbers, names, and faces — before anything leaves your laptop to an AI chat, and restores real values on your screen only.
+              </p>
+
+              <div class="project-specs">
+                <span class="spec-chip">NER: ai4bharat/IndicNER</span>
+                <span class="spec-chip">Deep Scan: Qwen3-4B (Ollama)</span>
+                <span class="spec-chip">OCR: Tesseract (eng+hin+mar)</span>
+                <span class="spec-chip">Faces: YuNet (OpenCV)</span>
+              </div>
+
+              <div class="project-footer">
+                <a
+                  href="https://github.com/Virus-Preet/Kavach.git"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow"
+                >
+                  View repository on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Perplexity Explorer -->
+          <article class="project-card reveal-item">
+            <div class="project-preview">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="chrome-bar">perplexity-explorer · distilgpt2 (q8)</div>
+              </div>
+              <div class="project-shot project-shot-ui" aria-hidden="true">
+                <div class="mini-lab-ui">
+                  <div class="mini-lab-head">
+                    <span class="mini-pill">Xenova/distilgpt2 · WASM</span>
+                    <span class="mini-ppl">PPL 10.62</span>
+                  </div>
+                  <div class="mini-tokens">
+                    <span class="tok tok-hi">I <em>0.52</em></span>
+                    <span class="tok tok-hi">love <em>0.81</em></span>
+                    <span class="tok tok-mid">Python <em>0.24</em></span>
+                  </div>
+                  <div class="mini-bars">
+                    <div class="mini-bar-row"><span>and</span><span class="bar"><i style="width:84%"></i></span></div>
+                    <div class="mini-bar-row"><span>because</span><span class="bar"><i style="width:58%"></i></span></div>
+                    <div class="mini-bar-row"><span>programming</span><span class="bar"><i style="width:41%"></i></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="tag tag-accent">Interactive Lab</span>
+                <span class="tag">ONNX / WASM</span>
+                <span class="tag">2026</span>
+              </div>
+
+              <h3 class="project-name">Perplexity Explorer</h3>
+              <p class="project-summary">
+                An in-browser transformer lab running quantized DistilGPT-2 locally via WebAssembly. Visualizes token-by-token causal probabilities, top-8 next-token candidates, and a live math intuition sandbox for perplexity.
+              </p>
+
+              <div class="project-footer">
+                <a href="perplexity-explorer/index.html" class="link-arrow">
+                  Launch live lab <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Alpha Signal & Regime Lab -->
+          <article class="project-card reveal-item">
+            <div class="project-preview">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="chrome-bar">alpha-lab · cross-sectional signals</div>
+              </div>
+              <div class="project-shot project-shot-ui" aria-hidden="true">
+                <div class="mini-quant-ui">
+                  <div class="mini-lab-head">
+                    <span class="mini-pill">Market-Neutral · Sector Neutralized</span>
+                    <span class="mini-sharpe">Sharpe 2.14</span>
+                  </div>
+                  <svg class="equity-svg" viewBox="0 0 320 110" fill="none">
+                    <defs>
+                      <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ebc86e" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#ebc86e" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M8 94 L34 86 L58 89 L84 72 L110 75 L138 56 L166 60 L194 42 L222 45 L252 24 L282 28 L312 12 L312 104 L8 104 Z"
+                      fill="url(#eqGrad)"
+                    />
+                    <path
+                      d="M8 94 L34 86 L58 89 L84 72 L110 75 L138 56 L166 60 L194 42 L222 45 L252 24 L282 28 L312 12"
+                      stroke="#ebc86e"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <line x1="8" y1="94" x2="312" y2="94" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4" />
+                  </svg>
+                  <div class="mini-metrics">
+                    <span>Turnover 18.4%</span>
+                    <span>Fitness 1.62</span>
+                    <span>Max DD -3.8%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="tag">Quant Finance</span>
+                <span class="tag">Alpha Research</span>
+                <span class="tag">2025</span>
+              </div>
+
+              <h3 class="project-name">Cross-Sectional Alpha Studies</h3>
+              <p class="project-summary">
+                Systematic factor research exploring volatility-adjusted momentum, mean-reversion residuals, and fundamental revision spreads — optimizing out-of-sample Sharpe, drawdown stability, and turnover decay.
+              </p>
+
+              <div class="project-footer">
+                <a href="#experience" class="link-arrow">
+                  See WorldQuant milestone <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 · Experience & Education -->
+      <section id="experience" class="section">
+        <div class="section-head reveal-item">
+          <div>
+            <span class="section-index">02 · JOURNEY &amp; MILESTONES</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+          <p class="section-desc">
+            Quantitative research, academics, and engineering milestones along the way.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-row reveal-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">2025 – Present</span>
+              <span class="badge-gold">Achievement · Gold Level</span>
+            </div>
+            <div class="timeline-content">
+              <h3>WorldQuant BRAIN</h3>
+              <p class="timeline-role">Research Consultant · Quantitative Alpha Research</p>
+              <p class="timeline-desc">
+                Achieved Gold Level as a Research Consultant at WorldQuant BRAIN through systematic quantitative research, alpha signal ideation, and rigorous out-of-sample testing across equity datasets.
+              </p>
+              <p class="timeline-extra">
+                Focus: Market-neutral alpha expressions · Sharpe, fitness &amp; turnover optimization · International Quant Championship
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">2024 – 2028</span>
+              <span class="badge-soft">Education · B.Tech CS &amp; AI</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Newton School of Technology (NST)</h3>
+              <p class="timeline-role">Undergraduate · Quantitative Finance, Mathematics &amp; Technology</p>
+              <p class="timeline-desc">
+                Exploring the intersection of mathematical modeling, financial markets, and software engineering through hands-on coursework, problem-solving sprints, and collaborative hackathons.
+              </p>
+              <p class="timeline-extra">
+                Coursework: Probability &amp; Statistics · Linear Algebra · Data Structures &amp; Algorithms · Machine Learning
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-row reveal-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">2025 – Present</span>
+              <span class="badge-soft">Builder · Open Source</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Hackathons &amp; Applied AI Systems</h3>
+              <p class="timeline-role">Privacy-First Tooling &amp; In-Browser ML</p>
+              <p class="timeline-desc">
+                Building local-first software that puts control back on the user’s machine — from real-time PII masking extensions (Kavach) to client-side transformer interpretability tools and interactive 3D web experiences.
+              </p>
+              <p class="timeline-extra">
+                Currently open to Summer 2026 Quant Research &amp; Software Engineering internships
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · About Me & Snapshots -->
+      <section id="about" class="section">
+        <div class="section-head reveal-item">
+          <div>
+            <span class="section-index">03 · ABOUT ME</span>
+            <h2 class="section-title">A little bit about me</h2>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-story reveal-item">
+            <blockquote class="about-quote">
+              “Curious, persistent, and happiest when turning abstract math into practical projects.”
+            </blockquote>
+            <p>
+              I’m an NST student exploring the intersection of quantitative finance, mathematics, and technology. Reaching Gold Level in WorldQuant BRAIN (Research Consultant) has strengthened my intuition for separating signal from noise in messy real-world data.
+            </p>
+            <p>
+              I enjoy taking ideas from whiteboard equations to working code — whether that means testing market-neutral hypotheses, running quantized models in the browser, or shipping privacy tools like Kavach at a hackathon.
+            </p>
+            <p class="about-note">
+              Away from the terminal, I like quiet mountain trails, late-night stargazing, chess, and probability puzzles — anything that rewards patience and noticing subtle patterns.
+            </p>
+
+            <div class="toolkit-grid">
+              <div class="toolkit-box">
+                <h4>Quantitative &amp; Math</h4>
+                <ul>
+                  <li>Alpha Research (WorldQuant BRAIN)</li>
+                  <li>Probability, Stats &amp; Stochastic Thinking</li>
+                  <li>Linear Algebra &amp; Optimization</li>
+                  <li>Time-Series &amp; Factor Backtesting</li>
+                </ul>
+              </div>
+              <div class="toolkit-box">
+                <h4>Tech &amp; Craft</h4>
+                <ul>
+                  <li>Python, C++ &amp; SQL</li>
+                  <li>JavaScript, HTML &amp; Modern CSS</li>
+                  <li>Browser Extensions &amp; Local LLMs</li>
+                  <li>Git, Linux &amp; WebGL / Three.js</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid Snapshots (ready for personal pics — currently styled with curated atmospheric nature frames) -->
+          <div class="about-gallery reveal-item" aria-label="Snapshots gallery">
+            <div class="gallery-header">
+              <span class="mono-label">SNAPSHOTS</span>
+              <span class="gallery-sub">quiet frames &amp; moments</span>
+            </div>
+
+            <figure class="mini-frame tilt-left">
+              <button
+                type="button"
+                class="photo-frame gallery-zoomable"
+                data-full="assets/nature/mist1.jpg"
+                data-caption="Mist &amp; silence — high alpine pass at dawn"
+              >
+                <img src="assets/nature/mist1.jpg" alt="Misty dark mountain pass shrouded in dawn clouds" loading="lazy" />
+              </button>
+              <figcaption class="mini-cap">mist &amp; silence · dawn pass</figcaption>
+            </figure>
+
+            <figure class="mini-frame tilt-right">
+              <button
+                type="button"
+                class="photo-frame gallery-zoomable"
+                data-full="assets/nature/mist2.jpg"
+                data-caption="Evergreen ridge — pine canopy below drifting cloud"
+              >
+                <img src="assets/nature/mist2.jpg" alt="Pine forest silhouette framing misty mountain peaks" loading="lazy" />
+              </button>
+              <figcaption class="mini-cap">pine ridge · morning fog</figcaption>
+            </figure>
+
+            <figure class="mini-frame tilt-slight">
+              <button
+                type="button"
+                class="photo-frame gallery-zoomable"
+                data-full="assets/nature/milkyway.jpg"
+                data-caption="Starlight ridge — Milky Way arcing over dark peaks"
+              >
+                <img src="assets/nature/milkyway.jpg" alt="Milky Way galaxy above silhouetted mountain range at night" loading="lazy" />
+              </button>
+              <figcaption class="mini-cap">starlight ridge · milky way</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Aesthetic Nature & Atmosphere Strip -->
+        <div class="nature-strip reveal-item" aria-label="Atmospheric nature photography">
+          <div class="nature-strip-head">
+            <span class="mono-label">FIELD FRAMES · NATURE &amp; HORIZONS</span>
+            <span class="nature-hint">Click any frame to expand</span>
+          </div>
+
+          <div class="nature-grid">
+            <figure class="nature-card">
+              <button
+                type="button"
+                class="nature-media gallery-zoomable"
+                data-full="assets/nature/alpine1.jpg"
+                data-caption="Mirror symmetry — golden hour peaks reflected in still alpine water"
+              >
+                <img src="assets/nature/alpine1.jpg" alt="Rocky mountain peak mirrored in a calm alpine lake at golden hour" loading="lazy" />
+              </button>
+              <figcaption class="nature-cap">
+                <span class="nature-idx">01</span>
+                <span>Alpine reflection · golden hour</span>
+              </figcaption>
+            </figure>
+
+            <figure class="nature-card">
+              <button
+                type="button"
+                class="nature-media gallery-zoomable"
+                data-full="assets/nature/alpine2.jpg"
+                data-caption="Amber dusk — low sun shimmering across tranquil water"
+              >
+                <img src="assets/nature/alpine2.jpg" alt="Golden sunset light reflecting across calm lake ripples" loading="lazy" />
+              </button>
+              <figcaption class="nature-cap">
+                <span class="nature-idx">02</span>
+                <span>Amber dusk · water shimmer</span>
+              </figcaption>
+            </figure>
+
+            <figure class="nature-card">
+              <button
+                type="button"
+                class="nature-media gallery-zoomable"
+                data-full="assets/nature/ocean.jpg"
+                data-caption="Pastel horizon — quiet sea stretching into evening twilight"
+              >
+                <img src="assets/nature/ocean.jpg" alt="Calm ocean horizon under soft pastel twilight sky" loading="lazy" />
+              </button>
+              <figcaption class="nature-cap">
+                <span class="nature-idx">03</span>
+                <span>Quiet tide · twilight horizon</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · From the Archives -->
+      <section id="archive" class="section">
+        <div class="section-head reveal-item">
+          <div>
+            <span class="section-index">04 · FROM THE ARCHIVES</span>
+            <h2 class="section-title">Experiments, certs &amp; notes</h2>
+          </div>
+          <p class="section-desc">
+            Research milestones, interactive prototypes, and ongoing studies.
+          </p>
+        </div>
+
+        <div class="archive-table reveal-item">
+          <div class="archive-row">
+            <span class="archive-year">Gold</span>
+            <span class="archive-name">WorldQuant BRAIN Research Consultant</span>
+            <span class="archive-tag">Quant Research</span>
+            <span class="archive-note">Gold Level</span>
+          </div>
+          <div class="archive-row">
+            <span class="archive-year">2026</span>
+            <span class="archive-name">Kavach — Local AI Privacy Shield</span>
+            <span class="archive-tag">Browser Ext</span>
+            <a
+              href="https://github.com/Virus-Preet/Kavach.git"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="archive-link"
+            >
+              GitHub ↗
+            </a>
+          </div>
+          <div class="archive-row">
+            <span class="archive-year">2026</span>
+            <span class="archive-name">Perplexity Explorer (DistilGPT-2 · WASM)</span>
+            <span class="archive-tag">Transformer Lab</span>
+            <a href="perplexity-explorer/index.html" class="archive-link">
+              Open Lab ↗
+            </a>
+          </div>
+          <div class="archive-row">
+            <span class="archive-year">2025</span>
+            <span class="archive-name">Cross-Sectional Volatility &amp; Mean-Reversion Notes</span>
+            <span class="archive-tag">Alpha Study</span>
+            <span class="archive-note">BRAIN Research</span>
+          </div>
+          <div class="archive-row">
+            <span class="archive-year">2024</span>
+            <span class="archive-name">Probability, Linear Algebra &amp; Algorithms Track</span>
+            <span class="archive-tag">Coursework</span>
+            <span class="archive-note">NST</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · Let's Connect -->
+      <section id="contact" class="section contact-section">
+        <div class="contact-card reveal-item">
+          <div class="contact-intro">
+            <span class="section-index">05 · LET’S CONNECT</span>
+            <h2 class="contact-title">
+              Want to talk quant, build something meaningful, or just say hi?
+            </h2>
+            <p class="contact-sub">
+              Always open to discussing alpha ideas, math puzzles, hackathons, and Summer 2026 internships.
+            </p>
+            <div class="availability-pill">
+              <span class="avail-dot" aria-hidden="true"></span>
+              <span>Available · Quant Research &amp; Software Engineering</span>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <div class="contact-item contact-email-row">
+              <span class="contact-kicker">Email</span>
+              <a href="mailto:preetmadhavi02@gmail.com" class="contact-val">preetmadhavi02@gmail.com</a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="preetmadhavi02@gmail.com"
+                aria-label="Copy email address"
+              >
+                Copy
+              </button>
+            </div>
+
+            <a href="tel:+918356978780" class="contact-item">
+              <span class="contact-kicker">Phone</span>
+              <span class="contact-val">+91 8356978780</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://github.com/Virus-Preet"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item"
+            >
+              <span class="contact-kicker">GitHub</span>
+              <span class="contact-val">github.com/Virus-Preet</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/preetmadhavi02"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item"
+            >
+              <span class="contact-kicker">LinkedIn</span>
+              <span class="contact-val">linkedin.com/in/preetmadhavi02</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Preet Madhavi · Quant Finance, Math &amp; Tech</p>
+      <p class="footer-right">
+        <span>Pune / Mumbai · </span>
+        <a href="#top">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery Photos -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">←</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">→</button>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
