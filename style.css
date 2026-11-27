@@ -929,6 +929,63 @@ body[data-theme="day"] .project-shot-ui {
   background: linear-gradient(155deg, rgba(244, 248, 253, 0.95), rgba(228, 237, 248, 0.98));
 }
 
+.project-shot-citrus {
+  background: linear-gradient(155deg, #fdfcf4, #f2f7d8) !important;
+  color: #1a2210;
+}
+
+.project-shot-citrus .mini-bar-row {
+  color: #435032;
+}
+
+.project-shot-citrus .mini-bar-row .bar {
+  background: rgba(79, 140, 13, 0.14);
+}
+
+.project-shot-citrus .mini-bar-row .bar i {
+  background: linear-gradient(90deg, #96dd2c, #f5d83b);
+}
+
+.mini-pill-citrus {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #274a04;
+  padding: 0.2rem 0.52rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(79, 140, 13, 0.28);
+  background: #ecf9d2;
+}
+
+.mini-sharpe-citrus {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #634c00;
+  background: #fef8cf;
+  border: 1px solid rgba(212, 169, 14, 0.35);
+  padding: 0.16rem 0.48rem;
+  border-radius: var(--radius-pill);
+}
+
+.tok-citrus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  padding: 0.28rem 0.54rem;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 140, 13, 0.28);
+  background: #ecf9d2;
+  color: #1a2210;
+}
+
+.tok-citrus em {
+  font-style: normal;
+  font-size: 0.66rem;
+  color: #4f8c0d;
+}
+
 .mini-lab-ui,
 .mini-quant-ui {
   width: 100%;

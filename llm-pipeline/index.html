@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Lab — LLM Pipeline &amp; 3D Embedding Explorer</title>
+  <meta
+    name="description"
+    content="Interactive LLM pipeline explorer: tokenization, vocabulary building, embeddings, positional encoding, 3D vector space, similarity arithmetic, and tensor simulator."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js & OrbitControls for 3D Vector Space -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- Light Cream / Lemon / Lime Backdrop -->
+  <div class="citrus-backdrop" aria-hidden="true">
+    <div class="citrus-orb citrus-orb--lemon"></div>
+    <div class="citrus-orb citrus-orb--lime"></div>
+    <div class="citrus-orb citrus-orb--sun"></div>
+    <div class="citrus-grid"></div>
+    <div class="citrus-grain"></div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Section navigation">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Vector Lab</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#pipeline">01 Pipeline</a></li>
+        <li><a href="#vocabulary">02 Vocab</a></li>
+        <li><a href="#tokenization">03 Tokens</a></li>
+        <li><a href="#embedding">04 Vectors</a></li>
+        <li><a href="#explorer-3d">05 3D Space</a></li>
+        <li><a href="#similarity">06 Math</a></li>
+        <li><a href="#simulator">07 Sim</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <span class="status-chip">
+          <span class="chip-pulse" aria-hidden="true"></span>
+          <span id="nav-stats">28 tokens · 64D</span>
+        </span>
+        <a href="../index.html" class="back-pill" title="Back to Preet's Portfolio">← Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero Section -->
+    <section class="hero reveal">
+      <div class="hero-eyebrow">
+        <span class="pill-badge pill-badge--lime">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor" />
+          </svg>
+          Interactive LLM Pipeline Lab
+        </span>
+        <span class="pill-badge pill-badge--lemon">Text → Tokens → Embeddings → 3D Space</span>
+      </div>
+
+      <h1 class="hero-title">
+        Inside the <em>Language Model</em>
+      </h1>
+      <p class="hero-sub">
+        From raw human characters to structured high-dimensional tensors. Explore how an LLM tokenizes text, builds vocabularies, encodes positions, and organizes meaning in 3D vector space.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="document.getElementById('pipeline').scrollIntoView({behavior:'smooth'})">
+          <span>Launch Pipeline Explorer</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+        <button type="button" class="btn-outline" onclick="document.getElementById('explorer-3d').scrollIntoView({behavior:'smooth'})">
+          <span>Explore 3D Vector Space</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="btn-outline" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">
+          <span>Run Tensor Simulator</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Quick Architecture Strip -->
+      <div class="hero-strip">
+        <div class="strip-node">
+          <span class="strip-kicker">Tokenization</span>
+          <strong>Word · Subword · Char</strong>
+        </div>
+        <div class="strip-node">
+          <span class="strip-kicker">Embeddings</span>
+          <strong>8D to 64D Normalized</strong>
+        </div>
+        <div class="strip-node">
+          <span class="strip-kicker">Geometry</span>
+          <strong>3D Orbit + Neighbor Web</strong>
+        </div>
+        <div class="strip-node">
+          <span class="strip-kicker">Tensor Flow</span>
+          <strong>[1 × T × D] Live Matrix</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · Interactive LLM Pipeline Explorer -->
+    <section id="pipeline" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">01</div>
+          <div>
+            <h2>LLM Pipeline Explorer</h2>
+            <p class="card-kicker">Click any stage — and type live text below to watch the data morph through each step</p>
+          </div>
+        </div>
+        <div class="pipe-live-wrap">
+          <input
+            type="text"
+            id="pipe-live-input"
+            value="The quick brown fox"
+            aria-label="Sample input text for pipeline explorer"
+            placeholder="Type any phrase…"
+          />
+        </div>
+      </div>
+
+      <div class="pipeline-track" role="tablist" aria-label="LLM Pipeline Stages">
+        <button type="button" class="pipeline-node active" data-stage="0" onclick="showPipelineStage(0)">
+          <span class="node-num">01</span>
+          <span class="node-name">Text Input</span>
+        </button>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <button type="button" class="pipeline-node" data-stage="1" onclick="showPipelineStage(1)">
+          <span class="node-num">02</span>
+          <span class="node-name">Tokenizer</span>
+        </button>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <button type="button" class="pipeline-node" data-stage="2" onclick="showPipelineStage(2)">
+          <span class="node-num">03</span>
+          <span class="node-name">Token IDs</span>
+        </button>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <button type="button" class="pipeline-node" data-stage="3" onclick="showPipelineStage(3)">
+          <span class="node-num">04</span>
+          <span class="node-name">Embedding</span>
+        </button>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <button type="button" class="pipeline-node" data-stage="4" onclick="showPipelineStage(4)">
+          <span class="node-num">05</span>
+          <span class="node-name">Positional Enc.</span>
+        </button>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <button type="button" class="pipeline-node" data-stage="5" onclick="showPipelineStage(5)">
+          <span class="node-num">06</span>
+          <span class="node-name">Vector Space</span>
+        </button>
+      </div>
+
+      <div class="pipe-detail-box" id="pipeline-details">
+        <div class="pipe-detail-head">
+          <h3 id="pipe-title">1. Text Input</h3>
+          <span class="pipe-shape-pill" id="pipe-shape">String · 19 chars</span>
+        </div>
+        <p id="pipe-desc">The raw string of characters provided by the user. Language models cannot read raw letters directly; this string is the starting point before normalization and splitting.</p>
+        <div class="code-well">
+          <span class="code-label" id="pipe-io-label">Payload</span>
+          <pre id="pipe-io">"The quick brown fox"</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Vocabulary Builder -->
+    <section id="vocabulary" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">02</div>
+          <div>
+            <h2>Vocabulary Builder</h2>
+            <p class="card-kicker">Map words &amp; subwords to unique integer IDs (like GPT-2’s 50,257-token lookup table)</p>
+          </div>
+        </div>
+        <span class="metric-pill">Vocabulary Size: <strong id="vocab-size">0</strong></span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-panel">
+          <h3 class="sub-title">Add or Import Tokens</h3>
+          <div class="input-row">
+            <input
+              type="text"
+              id="vocab-input"
+              placeholder="Enter a word or subword token…"
+              onkeypress="if(event.key==='Enter') addVocab()"
+            />
+            <button type="button" class="btn-primary btn-sm" onclick="addVocab()">+ Add</button>
+          </div>
+
+          <textarea
+            id="vocab-bulk"
+            rows="3"
+            placeholder="Paste comma-separated tokens (e.g. attention, softmax, gradient, vector)…"
+          ></textarea>
+
+          <div class="btn-cluster">
+            <button type="button" class="btn-secondary btn-sm" onclick="bulkAddVocab()">Bulk Import</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="addPresetPack('ml')">+ AI/ML Pack</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="addPresetPack('quant')">+ Quant Pack</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="resetVocab()">Reset Defaults</button>
+          </div>
+
+          <div class="info-callout">
+            <span class="callout-icon" aria-hidden="true">✦</span>
+            <span>Click any token row on the right to jump straight to its embedding vector in Section 04.</span>
+          </div>
+        </div>
+
+        <div class="sub-panel table-panel">
+          <div class="table-toolbar">
+            <input type="search" id="vocab-search" placeholder="Filter vocabulary…" oninput="updateVocabUI()" />
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Token</th>
+                  <th>Cluster</th>
+                  <th class="right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="vocab-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Tokenization Playground -->
+    <section id="tokenization" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">03</div>
+          <div>
+            <h2>Tokenization Playground</h2>
+            <p class="card-kicker">Compare Word-level, Subword (BPE-style), and Character-level splitting against your vocabulary</p>
+          </div>
+        </div>
+        <div class="strategy-wrap">
+          <label for="tokenize-strategy" class="mono-label">Strategy</label>
+          <select id="tokenize-strategy" onchange="runTokenization()">
+            <option value="subword">Subword (BPE-style)</option>
+            <option value="word" selected>Word-level</option>
+            <option value="char">Character-level</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="samples-row">
+        <span class="row-label">Presets:</span>
+        <button type="button" class="chip-btn" onclick="setTokSample('the cat sat on the mat')">the cat sat on the mat</button>
+        <button type="button" class="chip-btn" onclick="setTokSample('machine learning is artificial intelligence')">machine learning is artificial intelligence</button>
+        <button type="button" class="chip-btn" onclick="setTokSample('the queen and king built a neural transformer')">the queen &amp; king built a neural transformer</button>
+      </div>
+
+      <textarea id="tok-input" rows="2" placeholder="Type any sentence to tokenize…" oninput="runTokenization()">the cat sat on the mat</textarea>
+
+      <div class="tok-actions-bar">
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-known"></i> Known in Vocab</span>
+          <span class="legend-item"><i class="dot dot-sub"></i> Subword Piece</span>
+          <span class="legend-item"><i class="dot dot-unk"></i> Unknown [UNK]</span>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="add-unks-btn" onclick="addUnknownsToVocab()">
+          + Add [UNK] words to Vocab
+        </button>
+      </div>
+
+      <div id="tok-output" class="token-output" aria-live="polite"></div>
+
+      <div class="metrics-grid-4">
+        <div class="metric-card">
+          <span class="metric-label">Total Tokens</span>
+          <strong class="metric-value" id="tok-count">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Characters</span>
+          <strong class="metric-value" id="char-count">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Chars / Token</span>
+          <strong class="metric-value" id="tok-ratio">0.0×</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Unknown [UNK]</span>
+          <strong class="metric-value" id="unk-count">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Embedding & Positional Encoding Inspector -->
+    <section id="embedding" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">04</div>
+          <div>
+            <h2>Embedding &amp; Positional Engine</h2>
+            <p class="card-kicker">Convert integer IDs into unit-normalized dense vectors + optional sinusoidal position offsets</p>
+          </div>
+        </div>
+        <div class="embed-controls">
+          <label class="control-inline">
+            <span class="mono-label">Token</span>
+            <select id="embed-select" onchange="renderEmbeddingView()"></select>
+          </label>
+          <label class="control-inline">
+            <span class="mono-label">Dims</span>
+            <select id="embed-dim" onchange="onDimChange(this.value)">
+              <option value="8">8D</option>
+              <option value="16">16D</option>
+              <option value="32">32D</option>
+              <option value="64" selected>64D</option>
+            </select>
+          </label>
+          <label class="control-inline">
+            <span class="mono-label">Pos (PE)</span>
+            <select id="embed-pos" onchange="renderEmbeddingView()">
+              <option value="none" selected>Off (Pure)</option>
+              <option value="0">+ Pos 0</option>
+              <option value="1">+ Pos 1</option>
+              <option value="2">+ Pos 2</option>
+              <option value="3">+ Pos 3</option>
+              <option value="5">+ Pos 5</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="sub-panel">
+        <div class="embed-header-row">
+          <h3 id="embed-word-title" class="mono-title">Vector for "the" (ID: 1000)</h3>
+          <div class="embed-meta-pills">
+            <span class="mini-stat" id="embed-norm">‖v‖ = 1.000</span>
+            <span class="mini-stat" id="embed-range">min/max</span>
+          </div>
+        </div>
+
+        <div class="signed-chart-wrap">
+          <div class="zero-axis" aria-hidden="true"></div>
+          <div class="vector-bar-container" id="embed-bars"></div>
+        </div>
+        <div class="chart-caption">
+          <span><i class="swatch swatch-pos"></i> Positive component (+dim)</span>
+          <span><i class="swatch swatch-neg"></i> Negative component (−dim)</span>
+        </div>
+
+        <div class="code-well code-well--scroll" id="embed-raw">[Raw vector values]</div>
+      </div>
+    </section>
+
+    <!-- 05 · 3D Embedding Space Explorer -->
+    <section id="explorer-3d" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">05</div>
+          <div>
+            <h2>3D Embedding Space</h2>
+            <p class="card-kicker">Interactive 3D projection of semantic clusters (dims 0, 1, 2). Drag to orbit, scroll to zoom, click any node to see its nearest neighbors.</p>
+          </div>
+        </div>
+        <div class="cluster-legend">
+          <span class="c-badge c-royalty">Royalty</span>
+          <span class="c-badge c-animal">Animals</span>
+          <span class="c-badge c-fruit">Fruits</span>
+          <span class="c-badge c-ai">AI / Tech</span>
+        </div>
+      </div>
+
+      <div id="three-container">
+        <div class="overlay-ui">
+          <div class="overlay-kicker">3D NODE INSPECTOR</div>
+          <div id="ui-selected-word" class="selected-word">Click a 3D point</div>
+          <div id="ui-neighbors" class="neighbors-list">
+            Select any sphere to draw cosine-similarity rays to its 3 closest neighbors.
+          </div>
+          <div class="overlay-btns">
+            <button type="button" class="btn-secondary btn-sm" onclick="resetCamera()">Reset View</button>
+            <button type="button" class="btn-secondary btn-sm" id="labels-btn" onclick="toggleLabels()">Hide Labels</button>
+            <button type="button" class="btn-secondary btn-sm" id="orbit-btn" onclick="toggleAutoRotate()">Auto Orbit: Off</button>
+          </div>
+        </div>
+        <div id="labels-container"></div>
+      </div>
+    </section>
+
+    <!-- 06 · Similarity & Vector Arithmetic Lab -->
+    <section id="similarity" class="card glass-card reveal">
+      <div class="card-head">
+        <div class="card-step">06</div>
+        <div>
+          <h2>Similarity &amp; Vector Arithmetic Lab</h2>
+          <p class="card-kicker">Measure geometric alignment between any two tokens — and test analogies like <code>king − man + woman</code></p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-panel">
+          <h3 class="sub-title">Pairwise Geometry</h3>
+          <div class="pair-selects">
+            <label>
+              <span class="mono-label">Word A</span>
+              <select id="sim-word-a" onchange="calculateSimilarity()"></select>
+            </label>
+            <label>
+              <span class="mono-label">Word B</span>
+              <select id="sim-word-b" onchange="calculateSimilarity()"></select>
+            </label>
+          </div>
+
+          <div class="metrics-grid-3">
+            <div class="metric-card">
+              <span class="metric-label">Cosine Similarity</span>
+              <strong class="metric-value" id="sim-cosine">0.000</strong>
+              <code class="formula">A·B / (‖A‖‖B‖)</code>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Euclidean Dist</span>
+              <strong class="metric-value" id="sim-euclid">0.000</strong>
+              <code class="formula">√Σ(Aᵢ − Bᵢ)²</code>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Dot Product</span>
+              <strong class="metric-value" id="sim-dot">0.000</strong>
+              <code class="formula">Σ(Aᵢ × Bᵢ)</code>
+            </div>
+          </div>
+
+          <div class="scale-block">
+            <div class="scale-labels">
+              <span>−1.0 Opposite</span>
+              <span>0.0 Orthogonal</span>
+              <span>+1.0 Aligned</span>
+            </div>
+            <div class="sim-bar">
+              <div id="sim-marker" class="sim-marker"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h3 class="sub-title">Vector Analogy Solver (A − B + C ≈ ?)</h3>
+          <div class="analogy-row">
+            <select id="ana-a" onchange="calculateAnalogy()"></select>
+            <span class="op">−</span>
+            <select id="ana-b" onchange="calculateAnalogy()"></select>
+            <span class="op">+</span>
+            <select id="ana-c" onchange="calculateAnalogy()"></select>
+          </div>
+          <div class="samples-row" style="margin-top:0.75rem">
+            <span class="row-label">Try:</span>
+            <button type="button" class="chip-btn" onclick="setAnalogy('king','man','woman')">king − man + woman</button>
+            <button type="button" class="chip-btn" onclick="setAnalogy('boy','man','woman')">boy − man + woman</button>
+            <button type="button" class="chip-btn" onclick="setAnalogy('neural','machine','animal')">neural − machine + animal</button>
+          </div>
+          <div id="analogy-results" class="analogy-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · End-to-End Pipeline Simulator -->
+    <section id="simulator" class="card glass-card reveal">
+      <div class="card-head card-head--split">
+        <div class="card-head-left">
+          <div class="card-step">07</div>
+          <div>
+            <h2>End-to-End Tensor Simulator</h2>
+            <p class="card-kicker">Watch raw text transform into a <code>[1 × T × D]</code> tensor matrix ready for Self-Attention</p>
+          </div>
+        </div>
+        <label class="control-inline">
+          <span class="mono-label">Speed</span>
+          <select id="sim-speed">
+            <option value="animated" selected>Step-by-step</option>
+            <option value="instant">Instant</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="sim-input" value="The artificial neural network learns" aria-label="Simulation input sentence" />
+        <button type="button" class="btn-primary" id="sim-run-btn" onclick="runSimulation()">
+          <span>Run Simulation →</span>
+        </button>
+      </div>
+
+      <div id="sim-canvas" class="sim-console">
+        <div class="sim-empty">Enter any sentence above and click <strong>Run Simulation</strong> to trace tokenization, IDs, embeddings, positional encoding, and the final input tensor heatmap.</div>
+      </div>
+    </section>
+
+    <footer class="site-footer reveal">
+      <span>Vector Lab · Citrus Astra Edition · Built with Three.js &amp; Pure Web Math</span>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
