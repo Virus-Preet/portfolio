@@ -1229,6 +1229,23 @@ body[data-theme="day"] .project-shot-ui {
   color: var(--muted);
 }
 
+.timeline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
+}
+
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
 /* ==========================================================================
    03 · About Me & Snapshots
    ========================================================================== */
